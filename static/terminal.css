@@ -1,0 +1,9 @@
+/* Blue team colour scheme: dark navy console with cyan accent */
+:root {
+  --background: #0a0e14;
+  --foreground: #c5d4e0;
+  --accent: #00d9ff;
+  --font-size: 1rem;
+  --line-height: 1.6em;
+  --radius: 0;
+}

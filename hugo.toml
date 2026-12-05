@@ -1,0 +1,58 @@
+baseURL = "https://tg-dfir.github.io/"
+locale = "en-us"
+title = "tg-dfir"
+theme = "terminal"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[params]
+  subtitle = "Blue team write-ups: HackTheBox Sherlocks, DFIR and SOC investigations."
+  keywords = ["dfir", "blue team", "hackthebox", "sherlocks", "soc", "incident response", "forensics"]
+  contentTypeName = "sherlocks"
+  showMenuItems = 4
+  fullWidthTheme = false
+  centerTheme = true
+  autoCover = true
+  readingTime = true
+  Toc = true
+  TocTitle = "// contents"
+  ReadMore = "cat full_report"
+  dateFormat = "2006-01-02"
+
+  [params.logo]
+    logoText = "root@tg-dfir:~#"
+    logoHomeLink = "/"
+
+[menu]
+  [[menu.main]]
+    identifier = "sherlocks"
+    name = "sherlocks"
+    url = "/sherlocks/"
+    weight = 10
+  [[menu.main]]
+    identifier = "soc"
+    name = "soc"
+    url = "/soc/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "tags"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    identifier = "about"
+    name = "whoami"
+    url = "/about/"
+    weight = 40
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = true
