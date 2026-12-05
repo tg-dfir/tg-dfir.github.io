@@ -45,12 +45,6 @@ How I found it, with the evidence (query, command, screenshot):
 |------------|-------|--------|
 |            |       |        |
 
-## MITRE ATT&CK Mapping
-
-| Tactic | Technique | ID | Evidence |
-|--------|-----------|----|----------|
-|        |           |    |          |
-
 ## IOCs
 
 | Type | Value |

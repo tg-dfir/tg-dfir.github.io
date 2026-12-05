@@ -191,18 +191,6 @@ All times UTC, 2024-03-06.
 | 06:37:57 | `sudo cat /etc/shadow` | auth.log |
 | 06:39:38 | `sudo curl` downloads `linper.sh` | auth.log |
 
-## MITRE ATT&CK
-
-| Tactic | Technique | ID | Evidence |
-|--------|-----------|----|----------|
-| Credential Access | Brute Force: Password Guessing | T1110.001 | 82 failed SSH logins from one IP |
-| Initial Access | Valid Accounts: Local Accounts | T1078.003 | Root login with the cracked password |
-| Lateral Movement | Remote Services: SSH | T1021.004 | Interactive SSH sessions as root and cyberjunkie |
-| Persistence | Create Account: Local Account | T1136.001 | `useradd cyberjunkie` |
-| Persistence / Priv Esc | Account Manipulation | T1098 | `usermod` adds cyberjunkie to `sudo` |
-| Credential Access | OS Credential Dumping: /etc/passwd and /etc/shadow | T1003.008 | `sudo cat /etc/shadow` |
-| Command and Control | Ingress Tool Transfer | T1105 | `curl` pulls `linper.sh` |
-
 ## IOCs
 
 | Type | Value |

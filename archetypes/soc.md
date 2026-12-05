@@ -26,12 +26,6 @@ _Queries, rules, containment steps._
 ```spl
 ```
 
-## MITRE ATT&CK Mapping
-
-| Tactic | Technique | ID |
-|--------|-----------|----|
-|        |           |    |
-
 ## Takeaways
 
 - 

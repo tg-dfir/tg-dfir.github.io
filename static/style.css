@@ -47,6 +47,11 @@ h1, h2, h3 {
   border: 1px solid rgba(0, 217, 255, 0.25);
   padding: 0.4em 0.7em;
 }
+/* Don't split short inline code like `auth.log` across lines in tables */
+.post-content td code {
+  white-space: nowrap;
+  word-break: keep-all;
+}
 .post-content th {
   background: rgba(0, 217, 255, 0.08);
   text-align: left;
@@ -56,6 +61,11 @@ h1, h2, h3 {
 .post-content blockquote {
   border-left: 3px solid var(--accent);
   background: rgba(0, 217, 255, 0.05);
+  padding-left: 42px;
+}
+/* Keep the theme's ">" marker off the left border */
+.post-content blockquote::before {
+  left: 18px;
 }
 
 /* Homepage intro block */
