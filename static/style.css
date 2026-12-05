@@ -1,5 +1,10 @@
 /* Extra techy touches on top of the Terminal theme */
 
+/* Wider centered column (theme default is 864px) */
+.container {
+  max-width: 1100px;
+}
+
 /* Subtle CRT scanlines across the whole page */
 body::after {
   content: "";
