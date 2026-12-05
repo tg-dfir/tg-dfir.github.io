@@ -19,7 +19,7 @@ First Sherlock on the blog. This one's the intro to Linux log analysis and hones
 
 ## Scenario
 
-A Confluence server got brute forced over SSH. After the attacker got in they did some more stuff on the box, and we've got to track all of it using `auth.log` (plus `wtmp` for the actual login times). The point of the Sherlock is that `auth.log` isn't just for spotting brute force. It also shows privilege escalation, persistence, and even some of the commands that got run.
+A Confluence server got brute forced over SSH. After the attacker got in they did some more stuff on the box, and we've got to track all of it using `auth.log` (plus `wtmp` for the actual login times). The point of the Sherlock is to show how much `auth.log` actually captures: the brute force, privilege escalation, persistence, and even some of the commands that got run.
 
 ## Artifacts
 
@@ -52,7 +52,7 @@ grep -E "Failed password|Invalid user" auth.log | grep -oE "from [0-9.]+" | sort
      82 from 65.2.161.68
 ```
 
-82 failed attempts all within a few seconds, cycling through usernames like `admin`, `backup`, `server_adm`, `svc_account`. That's a tool, not a person typing.
+82 failed attempts all within a few seconds, cycling through usernames like `admin`, `backup`, `server_adm`, `svc_account`. Nobody types that fast, so this is an automated tool.
 
 ```text
 Mar  6 06:31:31 ip-172-31-35-28 sshd[2325]: Invalid user admin from 65.2.161.68 port 46380
@@ -113,7 +113,7 @@ USER   2667   pts/1   cyberjunkie  65.2.161.68   2024-03-06 06:37:35
 Mar  6 06:32:44 systemd-logind[411]: New session 37 of user root.
 ```
 
-Don't grab session 34. That's the 0-second brute force tool login from Task 2, not the interactive session.
+Watch out for session 34. That one is the 0-second brute force tool login from Task 2, so 37 is the attacker's interactive session.
 
 ## Task 5: Backdoor account
 
@@ -139,7 +139,7 @@ All of this happens inside session 37. Group, user, password, then sudo:
 
 **Answer:** `T1136.001`
 
-[Create Account: Local Account](https://attack.mitre.org/techniques/T1136/001/). It's a local user on the box, not a domain or cloud account, so `.001`.
+[Create Account: Local Account](https://attack.mitre.org/techniques/T1136/001/). `cyberjunkie` was created as a local user on the box, which is sub-technique `.001`.
 
 ## Task 7: End of first session
 
@@ -216,5 +216,5 @@ All times UTC, 2024-03-06.
 - **Session numbers matter.** The brute force tool and the attacker both log in as root from the same IP a minute apart. The session number is how you tell which one you actually care about.
 - **auth.log vs wtmp times are different things.** auth.log is when the password checked out. wtmp is when the terminal session started. They're usually a second apart, and the question will want one specifically.
 - **Watch the timezone on wtmp parsers.** Easy way to lose points for no reason.
-- **auth.log covers way more than logins.** useradd, passwd, usermod and full sudo commands all land in there. On a real box this would be one of the first files I pull.
+- **auth.log catches a lot of attacker activity.** useradd, passwd, usermod and full sudo commands all land in there. On a real box this would be one of the first files I pull.
 - **Fixes for the real world:** no password auth on SSH (keys only), no direct root login (`PermitRootLogin no`), fail2ban or similar to kill brute forcing, and alert on new users / sudo group changes.
