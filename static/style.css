@@ -59,6 +59,7 @@ h1, h2, h3 {
 
 /* Blockquotes as alert boxes */
 .post-content blockquote {
+  border: 1px solid var(--accent);
   border-left: 3px solid var(--accent);
   background: rgba(0, 217, 255, 0.05);
   padding-left: 42px;
