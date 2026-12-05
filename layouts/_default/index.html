@@ -12,7 +12,7 @@
     {{ if .IsHome }}
       {{ $PageContext = .Site }}
     {{ end }}
-    {{ $paginator := .Paginate (where $PageContext.RegularPages "Section" "in" (slice "sherlocks" "soc")) }}
+    {{ $paginator := .Paginate (where $PageContext.RegularPages "Section" "in" (slice "sherlocks" "soc" "posts")) }}
 
     {{ range $paginator.Pages }}
       <article class="post on-list">
@@ -64,4 +64,5 @@
     {{ partial "pagination.html" . }}
   </div>
 {{ end }}
+
 

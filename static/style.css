@@ -62,6 +62,12 @@ h1, h2, h3 {
   text-align: left;
 }
 
+/* Thin image frame to match code blocks (theme default is 8px) */
+.post-content img {
+  border: 1px solid var(--accent);
+  padding: 6px;
+}
+
 /* Blockquotes as alert boxes */
 .post-content blockquote {
   border: 1px solid var(--accent);
